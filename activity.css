@@ -1,0 +1,493 @@
+@charset "UTF-8";
+*{ padding: 0;
+margin: 0;
+box-sizing: border-box;
+font-family: "こころ明朝体", sans-serif;
+text-decoration: none;
+}
+
+/*display:flex;とflex:1;をヘッダーと競合しないようにするための新規追加*/
+.mf-container{
+  display: flex;
+  flex-direction: column;
+  height: 1000px;
+}
+/*！注意！flex:1;で下寄せするためにfooterのpositionをrelativeに変えました。*/
+main{
+	background-color: #BBD3E6;
+	background-image: linear-gradient(#BBD3E6fa,#BBD3E6fa),url("画像/noise.png");
+  overflow: hidden;
+  height: 1000px;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+.kumo{
+  position: relative;
+}
+.kumo1 img{
+  position: absolute;
+  width: 400px;
+  height: auto;
+  top: 20px;
+  left: 200px;
+}
+
+.kumo2 img{
+  position: absolute;
+  width: 500px;
+  height: auto;
+  top: 120px;
+  left: -40px;
+  opacity: 0.5;
+}
+
+.kumo3 img{
+  position: absolute;
+  width: 450px;
+  height: auto;
+  top: -20px;
+  left: 1650px;
+}
+
+.kumo4 img{
+  position: absolute;
+  width: 500px;
+  height: auto;
+  top: -50px;
+  left: 1350px;
+  opacity: 0.5;
+}
+
+.kumo5 img{
+  position: absolute;
+  width: 480px;
+  height: auto;
+  top: 450px;
+  left: -60px;
+}
+
+.kumo6 img{
+  position: absolute;
+  width: 350px;
+  height: auto;
+  top: 600px;
+  left: 290px;
+  opacity: 0.5;
+}
+
+.kumo7 img{
+  position: absolute;
+  width: 500px;
+  height: auto;
+  top: 600px;
+  left: 1750px;
+}
+
+.kumo8 img{
+  position: absolute;
+  width: 550px;
+  height: auto;
+  top: 670px;
+  left: 720px;
+  opacity: 0.8;
+}
+
+.kumo9 img{
+  position: absolute;
+  width: 350px;
+  height: auto;
+  top: 760px;
+  left: 1500px;
+  opacity: 0.5;
+}
+
+.kumo10 img{
+  position: absolute;
+  width: 500px;
+  height: auto;
+  top: 150px;
+  left: 2000px;
+  opacity: 0.5;
+}
+
+.kumo11 img{
+  position: absolute;
+  width: 300px;
+  height: auto;
+  top: 450px;
+  left: 2100px;
+  opacity: 0.8;
+}
+
+.kumo12 img{
+  position: absolute;
+  width: 300px;
+  height: auto;
+  top: -30px;
+  left: 900px;
+  opacity: 0.8;
+}
+
+
+/*メイン以外のスライドの見た目*/
+#carousel3d .carousel-3d-slide {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    background-color: #b1dcff;
+    padding: 30px 40px 50px 30px;
+    margin-top: 80px;
+    transition: all 0.4s;
+    border-radius: 30px;
+}
+/*メインスライド色*/
+#carousel3d .carousel-3d-slide.current {
+  background-color: #3894E0;
+  margin-left: 10px;
+  margin-top: 60px;
+}
+
+
+/*タイトル色等*/
+#carousel3d .carousel-3d-slide.current span {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/*この入れ方で中の画像を調整する。*/
+#carousel3d img{
+    display: block;
+    width: 100%;
+    height: 400px;
+    padding-left: 10px;
+    border-radius: 40px 30px 0px 0px/30px 30px 0px 0px;
+    object-fit: cover;
+}
+
+/*結果原因は不明だったんだけど、overflow:hidden; っぽい消え方じゃね？と思ったんで無理やり表示させた。*/
+/*!importantはとにかくこれを優先させるということらしい。*/
+.carousel-3d-container{
+  overflow: visible !important;
+}
+
+#carousel3d {
+
+    padding-right: 20px;
+    padding-top: 80px;
+
+}
+
+p{
+  width: 420px;
+  height: 100px;
+  margin-left: 10px;
+  background-color: #ffffff4d;
+  padding-top: 25px;
+  border-radius:0px 0px 40px 30px / 0px 0px 30px 30px;
+  font-size: 30px;
+}
+
+
+/* レスポンシブ用 */
+@media(max-width: 900px) {
+
+
+/*display:flex;とflex:1;をヘッダーと競合しないようにするための新規追加*/
+.mf-container{
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+}
+/*！注意！flex:1;で下寄せするためにfooterのpositionをrelativeに変えました。*/
+main{
+  height: 900px;
+  width: 100vw;
+  overflow: hidden;	
+  background-color: #BBD3E6;
+	background-image: linear-gradient(#BBD3E6fa,#BBD3E6fa),url("noise.png");
+  overflow-x: hidden;
+}
+
+.kumo{
+  position: relative;
+}
+.kumo1 img{
+  position: absolute;
+  width: 280px;
+  height: auto;
+  top: 20px;
+  left: 90px;
+}
+
+.kumo2 img{
+  position: absolute;
+  width: 280px;
+  height: auto;
+  top: 100px;
+  left: -50px;
+  opacity: 0.5;
+}
+
+.kumo3 img{
+  position: absolute;
+  width: 280px;
+  height: auto;
+  top: 100px;
+  left: 480px;
+}
+
+.kumo4 img{
+  position: absolute;
+  width: 250px;
+  height: auto;
+  top: -10px;
+  left: 680px;
+  opacity: 0.5;
+}
+
+.kumo5 img{
+  position: absolute;
+  width: 280px;
+  height: auto;
+  top: 740px;
+  left: -60px;
+}
+
+.kumo6 img{
+  position: absolute;
+  width: 280px;
+  height: auto;
+  top: 650px;
+  left: 80px;
+  opacity: 0.5;
+}
+
+.kumo7 img{
+  position: absolute;
+  width: 250px;
+  height: auto;
+  top: 600px;
+  left: 600px;
+}
+
+.kumo8 img{
+  position: absolute;
+  width: 280px;
+  height: auto;
+  top: 690px;
+  left: 450px;
+  opacity: 0.5;
+}
+.kumo9 img{
+  position: absolute;
+  width: 280px;
+  height: auto;
+  top: 760px;
+  left: 710px;
+  opacity: 0.5;
+}
+
+/*メイン以外のスライドの見た目*/
+#carousel3d .carousel-3d-slide {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    background-color: #b1dcff;
+    padding: 30px 40px 50px 30px;
+    transition: all 0.4s;
+    border-radius: 30px;
+}
+/*メインスライド色*/
+#carousel3d .carousel-3d-slide.current {
+  background-color: #3894E0;
+}
+
+
+/*タイトル色等*/
+#carousel3d .carousel-3d-slide.current span {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/*この入れ方で中の画像を調整する。*/
+#carousel3d img{
+    display: block;
+    width: 100%;
+    height: 400px;
+    padding-left: 10px;
+    border-radius: 40px 30px 0px 0px/30px 30px 0px 0px;
+    object-fit: cover;
+}
+}
+
+/*結果原因は不明だったんだけど、overflow:hidden; っぽい消え方じゃね？と思ったんで無理やり表示させた。*/
+/*!importantはとにかくこれを優先させるということらしい。*/
+.carousel-3d-container{
+  overflow: visible !important;
+}
+
+p{
+  width: 420px;
+  height: 100px;
+  margin-left: 10px;
+  background-color: #ffffff4d;
+  padding-top: 25px;
+  border-radius:0px 0px 40px 30px / 0px 0px 30px 30px;
+  font-size: 30px;
+}
+
+
+/* レスポンシブ用 */
+@media(max-width: 768px) {
+
+body{
+  height: 1100px;
+  width: 100vw;
+  background-color: #BBD3E6;
+	background-image: linear-gradient(#BBD3E6fa,#BBD3E6fa),url("noise.png");
+  
+}
+
+/*display:flex;とflex:1;をヘッダーと競合しないようにするための新規追加*/
+.mf-container{
+  display: flex;
+  flex-direction: column;
+  height: 1100px;
+}
+/*！注意！flex:1;で下寄せするためにfooterのpositionをrelativeに変えました。*/
+main{
+  height: 1100px;
+  width: 100vw;
+  overflow-x:hidden ;
+}
+.kumo{
+  position: relative;
+}
+.kumo1 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 30px;
+  left: 100px;
+}
+
+.kumo2 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 100px;
+  left: -30px;
+  opacity: 0.5;
+}
+
+.kumo3 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 150px;
+  left: 450px;
+}
+
+.kumo4 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 30px;
+  left: 600px;
+  opacity: 0.5;
+}
+
+.kumo5 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 800px;
+  left: -50px;
+}
+
+.kumo6 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 700px;
+  left: 60px;
+  opacity: 0.5;
+}
+
+.kumo7 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 680px;
+  left: 550px;
+}
+
+.kumo8 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 860px;
+  left: 630px;
+  opacity: 0.5;
+}
+.kumo9 img{
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: 800px;
+  left: 410px;
+  opacity: 0.5;
+}
+
+/*メイン以外のスライドの見た目*/
+#carousel3d .carousel-3d-slide {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    background-color: #b1dcff;
+    padding: 30px 40px 50px 30px;
+    transition: all 0.4s;
+    border-radius: 30px;
+}
+/*メインスライド色*/
+#carousel3d .carousel-3d-slide.current {
+  background-color: #3894E0;
+  margin-top: 100px;
+}
+
+
+/*タイトル色等*/
+#carousel3d .carousel-3d-slide.current span {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/*この入れ方で中の画像を調整する。*/
+#carousel3d img{
+    display: block;
+    width: 100%;
+    height: 400px;
+    padding-left: 10px;
+    border-radius: 40px 30px 0px 0px/30px 30px 0px 0px;
+    object-fit: cover;
+}
+/*結果原因は不明だったんだけど、overflow:hidden; っぽい消え方じゃね？と思ったんで無理やり表示させた。*/
+/*!importantはとにかくこれを優先させるということらしい。*/
+.carousel-3d-container{
+  overflow: visible !important;
+}
+
+p{
+  width: 420px;
+  height: 100px;
+  margin-left: 10px;
+  background-color: #ffffff4d;
+  border-radius:0px 0px 40px 30px / 0px 0px 30px 30px;
+  padding-top:25px ;
+  font-size: 30px;
+}
+}

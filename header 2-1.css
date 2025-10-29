@@ -1,0 +1,215 @@
+@charset "UTF-8";
+*{padding: 0;
+margin: 0;
+box-sizing: border-box;
+}
+ /* ヘッダー全体のスタイル */
+
+/* コンテナのスタイル */
+.d{
+    width: 100vw;
+	height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 2vw ;
+   
+}
+.kuroishi {
+	width: auto;
+	height: 6vw;
+    max-height: 100px;
+    min-height: 60px;
+    margin-left: 1vw;
+	display: block;
+   
+}
+.main-nav{
+	flex-grow: 1;/*親要素で利用可能なスペースを専用*/
+	display: flex;
+	justify-content: flex-end;
+	padding-top: 0;
+}
+
+
+/* --- ハンバーガーメニュー用のチェックボックス (常に非表示) --- */
+.menu-toggle {
+    display: none;
+}
+
+/* --- ハンバーガーメニューボタン (ラベル) のスタイル --- */
+.hamburger-menu-btn {
+	position: relative;
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    z-index: 20;
+}
+
+.hamburger-menu-btn .icon-bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color:#333;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    position: absolute;
+    left: 0;
+}
+
+/* 3本の線の初期位置 */
+.hamburger-menu-btn .icon-bar:nth-child(1) { top: 8px; }
+.hamburger-menu-btn .icon-bar:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.hamburger-menu-btn .icon-bar:nth-child(3) { bottom: 8px; }
+
+/* チェックボックスがチェックされた時のXマークアニメーション */
+.menu-toggle:checked + .hamburger-menu-btn .icon-bar:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+.menu-toggle:checked + .hamburger-menu-btn .icon-bar:nth-child(2) {
+    opacity: 0; /* 中央の線を消す */
+}
+.menu-toggle:checked + .hamburger-menu-btn .icon-bar:nth-child(3) {
+    bottom: 50%;
+    transform: translateY(50%) rotate(-45deg);
+}
+
+/* --- 閉じる「×」ボタンのスタイル --- */
+
+.close-menu-btn {
+	display: none;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1000;
+    background: none;
+    border: none;
+    line-height: 1;
+	font-size: 80px;
+}
+
+.close-menu-btn:hover {
+    color: #007bff;
+}
+
+/* --- レスポンシブ対応 --- */
+/* 例: 900px以下でヘッダー全体を小さくする (通常ナビゲーション) */
+@media (max-width: 900px) {
+
+    .kuroishi {     
+        width: 30vw;
+        height: auto;
+    }
+    .main-nav ul {
+        width: auto;
+        justify-content: flex-end;
+        transform: none;
+        flex-grow: 1;
+    }
+    .main-nav ul li {
+        margin-left: 15px;
+        right: 0;
+    }
+
+    .main-nav ul li a {
+        font-size: 2vw;
+    }
+}
+/* ハンバーガーメニューを出現させるブレークポイント (例: 768px以下) */
+@media (max-width: 768px) {
+	
+	.body{
+        width: 100vw;
+		height: 5160px;
+	}
+    .header {
+        height: 100px;
+        padding: 10px 0;
+    }
+
+    .d {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .kuroishi {
+        max-height: 60px;
+        min-height: 40px;
+        height: auto;
+        display: block;
+    }
+
+    .hamburger-menu-btn {
+        display: block; /* ハンバーガーボタンを表示 */
+    }
+
+    /* ナビゲーションをフルスクリーンオーバーレイにする */
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(255, 255, 255, 0.95);
+        display: flex;
+        flex-direction: column; /* リンクと閉じるボタンを縦並びにするため */
+        justify-content: flex-end;  /*垂直方向の中央揃え (最初はリンクのみ中央) */
+        align-items: center; /* 水平方向の中央揃え */
+        transform: translateX(100%);
+        visibility: hidden;
+        opacity: 0;
+        transition: transform 0.3s ease-out, opacity 0.3s ease-out, visibility 0s ease-out 0s;
+        z-index: 999;
+        overflow-y: auto;
+		flex-grow: 1;
+    }
+
+    /* チェックボックスがチェックされたらメニューを表示 */
+    .menu-toggle:checked ~ .main-nav {
+        transform: translateX(0);
+        visibility: visible;
+        opacity: 1;
+		/*visibilityをゼロにするとチカチカしない*/
+		transition: transform 0.3s ease-out, opacity 0.3s ease-out, visibility 0s ease-out 0s;
+    }
+
+    /* メニューが開いているときに「×」ボタンを表示する */
+    .close-menu-btn {
+        display: block;
+		/* メニューが開いているときだけ表示 */
+    }
+	
+	.main-nav ul{
+		position: absolute;
+		flex-direction: column;
+	    width: 100%;
+		top: 67%;
+	}
+
+     .main-nav ul li {
+        margin: 30px 0 0 0; /* 縦並びなので上下の余白 */
+        width: 28%;
+		height: 50vh;
+        text-align: center;
+    }
+	.main-nav ul li a img{
+		display: block;
+	}
+
+    /* メニュー内のリンクのスタイル */
+   .main-nav ul li a {
+        font-size: 24px;
+        padding: 10px 40px;/* リンク自体のパディング */
+        display: block; /* クリック領域を広げる */
+        color: #333333;
+    }
+}

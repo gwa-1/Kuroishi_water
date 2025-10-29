@@ -1,0 +1,58 @@
+@charset "UTF-8";
+*{padding: 0;
+margin: 0;}
+
+footer{
+	position: relative;
+	width: 100vw;
+    height: 300px;
+	/* top: calc(100% - 300px); */
+	background-image:url("画像/header_img,2.jpg");
+	background-size: cover;
+	background-position: center center;
+}
+.rogo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+	display:block; 
+	width: auto;
+	height: 250px;
+/*	flex-direction: column;	*/
+}
+
+/* --- レスポンシブ対応 --- */
+/* 例: 900px以下でヘッダー全体を小さくする (通常ナビゲーション) */
+@media (max-width: 900px) {
+	footer{
+		position: relative;
+		width:100vw;
+		height: 200px;
+		top: calc(100% - 200px);
+	}
+	
+	.rogo{
+		position: absolute;
+		top: 95px;
+		left: 50vw;
+		width: 23vw;
+		height: auto;
+		
+	}
+}
+@media (max-width: 768px) {
+	footer{
+		position: relative;
+		width: 100vw;
+		height: 150px;
+		top: calc(100% - 150px);
+	}
+	.rogo{
+		position: absolute;
+		width: 20vw;
+		height: auto;
+		top: 70px;
+		left:50vw;
+	}
+}

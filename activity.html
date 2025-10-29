@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="activity.css"rel="stylesheet" type="text/css">
+    <link href="header1.css" rel="stylesheet" type="text/css">
+    <link href="header 2-1.css" rel="stylesheet" type="text/css">
+    <link href="footer1.css" rel="stylesheet" type="text/css">
+	  <script src="activity1.js" defer></script>
+    <script src="activity2.js" defer></script>
+	  <script src="activity3.js" defer></script>
+    
+</head>
+<body>
+
+<header class="header">
+ <div class="d">
+	 <img src="画像/黒石の水　文字.png" alt="" class="kuroishi"/> 
+	 <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            
+            <label for="menu-toggle" class="hamburger-menu-btn" aria-label="メニューを開く">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </label>
+                
+	<nav class="main-nav"><label for="menu-toggle" class="close-menu-btn" aria-label="メニューを閉じる">
+                    &times; </label>
+	<ul>
+		<li><a href="黒石の水.html" ><img src="画像/home.png" alt=""></a><div class="wave"></div></li>
+		<li><a href="explanation.html" ><img src="画像/explanation.png" alt=""></a><div class="wave"></div></li>
+		<li><a href="櫛引の.html" ><img src="画像/product.png" alt=""></a><div class="wave"></div></li>
+		<li><a href="activity.html" ><img src="画像/activity.png" alt=""></a><div class="wave"></div></li>
+		<li><a href="#" ><img src="画像/others.png" alt=""></a><div class="wave"></div></li>
+	 </ul>
+ </nav>
+</div></header>
+<!--	触んない-->
+
+<div class="mf-container">
+<main>
+  <div class="kumo">
+    <div class="kumo1"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo2"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo3"><img src="画像/和雲1.png" alt=""></div>
+    <div class="kumo4"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo5"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo6"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo7"><img src="画像/和雲1.png" alt=""></div>
+    <div class="kumo8"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo9"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo10"><img src="画像/雲.png" alt=""></div>
+    <div class="kumo11"><img src="画像/和雲1.png" alt=""></div>
+    <div class="kumo12"><img src="画像/雲.png" alt=""></div>
+  </div>
+    <div id="carousel3d">
+  <carousel-3d :width="500" :height="550" :perspective="20" :space="500" :display="5" :controls-visible="true" :controls-prev-html="'&#10092;'" :controls-next-html="'&#10093;'" :controls-width="0" :controls-height="0" :clickable="true" :autoplay="true" :autoplay-timeout="3000">
+  
+    <slide :index="0">
+      <a href="oisimizurannkinngu.html"><img src="saida-/IMG_0240.jpg" alt="">
+      <p>美味しい水ランキング</p></a>
+    </slide>
+	  
+    <slide :index="1">
+        <a href="saida-.html"><img src="saida-/サイダー３.png" alt="">
+        <p>サイダー作り</p></a>
+        
+    </slide>
+	  
+    <slide :index="2">
+      <a href="hirodai.html"><img src="hirodai/IMG_1376 2.jpeg" alt="">
+      <p>弘前大学との水質調査</p></a>
+    </slide>
+	
+    <slide :index="3">
+      <a href="kennbikyou.html"><img src="1/IMG_0253.jpeg" alt="">
+      <p>顕微鏡調査</p></a>
+    </slide>
+	  
+    <slide :index="4">
+     <a href="suisitutyousa.html"><img src="suisitutyousa/IMG_7056.jpeg" alt="">
+      <p>チームでの水質調査</p></a>
+    </slide>
+	  
+    <slide :index="5">
+      <a href="hureaide-.html"><img src="damuko/IMG_8433.JPG" alt="">
+      <p> ダム湖ふれあいデー</p></a>
+    </slide>
+  </carousel-3d>
+</div>
+</main>
+<footer class="footer">
+	<img src="画像/黒石水ロゴ.png" alt="" class="rogo"/> 
+	</footer>
+</div>
+</body>
+
+
+</html>

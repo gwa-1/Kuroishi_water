@@ -1,0 +1,502 @@
+@charset "UTF-8";
+
+*{padding: 0;
+margin: 0;
+font-family: "こころ明朝体", sans-serif;}
+
+body{
+	width: 100%;
+	height: 6000px;	
+	background-color: #BBD3E6;
+	background-image: linear-gradient(#BBD3E6fa,#BBD3E6fa),url("画像/noise.png");
+	background-repeat: repeat;
+	background-size: 800px;
+}
+
+main{
+	width: 100vw;
+	height: 100vh;
+
+}
+
+body.stop-scroll{
+	overflow: hidden;
+}
+
+.back{
+	width: 100%;
+	height: 1400px;
+	top:0;
+	left: 0;
+	background-color: #61a8cbfa;
+	animation: kuso 2s 4.5s both;
+	position: absolute;
+}
+@keyframes kuso{
+	0%{
+		opacity: 1;
+	}
+	100%{
+		opacity: 0;
+	}
+}
+
+.kawa-hanni{
+	width: 100%;
+	height: 1250px; 
+	background-image: url("画像/トップ画面.jpeg");
+	background-size: cover;
+	background-position: center 65%;
+	border-bottom-left-radius: 50px;
+	border-bottom-right-radius: 50px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+	animation: kawa 3s 4.3s both;
+}
+@keyframes kawa{
+	0%{
+		opacity: 0;
+	}
+	100%{
+		opacity: 1;
+	}
+}
+.top_text{
+	position: relative;
+	top: -65%;
+	left: 49%;
+	color: #ffffff;
+	font-size: 2em;
+	writing-mode: vertical-rl;
+	opacity: 0;
+	text-shadow: #4b4b4bfa 0 0 8px;
+	animation: hage 3s 6s forwards;
+}
+@keyframes hage{
+	0%{
+		opacity: 0;
+	}
+	100%{
+		opacity: 100%;
+	}
+}
+.drop-container {
+	position: absolute;
+	top: 300px;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	margin-left: auto;
+	margin-right: auto;
+	height: 200px;
+	width: 200px; 
+}
+
+.drop {
+	position: absolute;
+	top: -30%;
+	width: 100%;
+	height: 100%;
+	border-radius: 100% 5% 100% 100%;
+	transform: rotate(-45deg);
+	background: #288ec2fa;
+	animation: drip 4s forwards;
+}
+
+h1 {
+	color: #ffffff;
+	position: absolute;
+	font-size: 2.5em;
+	height: 1em;
+	top: 360px; left: 0; right: 0; bottom: 0;
+	z-index: 2;
+	/* margin: auto; */
+	text-align: center;
+	opacity: 0;
+	animation: appear 2s 2.5s forwards;
+  }
+  
+  @keyframes appear {
+	0% {
+	  opacity: 0;
+	}
+	100% {
+	  opacity: 1;
+	}
+  }
+  
+.drop-container:before,
+.drop-container:after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+    top:50%;
+	right: 50%;
+	transform: translate(50%) rotateX(75deg);
+	border-radius: 100%;
+	opacity: 0;
+	width: 75%;
+	height: 75%;
+	border: 5px solid rgb(186, 224, 227);
+	animation: dripple 2s ease-out 1s;
+  }
+  
+.drop-container:after {
+	animation: dripple 2s ease-out 1.7s;
+  }
+  
+  @keyframes drip {
+	45% {
+	  top: 0;
+	  border-radius: 100% 5% 100% 100%;
+	  transform: rotate(-45deg);
+	}
+	100% {
+	  top: 0;
+	  transform: rotate(0deg);
+	  border-radius: 100%;
+	}
+  }
+  
+  @keyframes dripple {
+	0% {
+	  width: 150px;
+	  height: 150px;
+	}
+	25% {
+	  opacity: 1;
+	}
+	100% {
+	  width: 500px;
+	  height: 500px;
+	  top: -20%;
+	  opacity: 0;
+	}
+  }
+.title{
+	/* transform: translateY(33%); */
+	position: relative;
+	top: 6.5%;
+	animation: Title 8s both;
+}
+@keyframes Title{
+	0%{filter: blur(0px);
+	   opacity: 1;}
+	50%{filter: blur(0px);}
+	80%{filter: blur(100px);
+	    opacity: 1;}
+	100%{filter: blur(100px);
+	     opacity: 0;}
+}
+
+/*Explanationのやつ*/
+.water{
+	width: 85%;
+	height: auto;
+	position: relative;
+	top: 50px;
+	left: 7vw;
+	/* background-color: aqua; */
+}
+.water svg{
+	width: 68%;
+	height: auto;
+	margin-left: 6vw;
+}
+.water .water1 {
+    position: absolute;
+    top: 60%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 1.7vw;
+	padding: 2vw;
+	border-radius: 11%;
+	background: rgba(255,255,255,0.3);
+    
+}
+.water h2{
+	margin-left: 10px;
+}
+.btn{
+	width: 10vw;
+	position: absolute;
+	top: 85%;
+	left: 78%;
+	transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 2.3vw;
+	cursor: pointer;
+	transition: all 0.4s ease;
+}
+.btn a{
+	margin-bottom: 1vh;
+	display: block;
+	text-decoration: none;
+	color: #FFFFFF;	
+}
+.border{
+	height: 2vw;
+	border-bottom: 2px solid #FFFFFF;
+	border-right: 2px solid #FFFFFF;
+	transform: skew(45deg);
+	margin: -2vw 0 0 -4vw;
+}
+.btn:hover{
+	transform: translate(-40%,-50%);
+}
+.kumo1{
+	position: absolute;
+	top: 26%;
+	left: 5%;
+	width: 22vw;
+	height: auto;
+}
+.kumo11{
+	position: absolute;
+	top: 17.5%;
+	left: -3%;
+	width: 22vw;
+	height: auto;
+	opacity: 60%;
+}
+
+/*Productのやつ*/
+.box1{
+	width: 85%;
+	height: auto;
+	position: relative;
+	display: flex;
+	top: 130px;
+	left: 1vw;
+}
+.box1 svg{
+	width: 48%;
+	height: auto;
+	margin-left: 16vw;
+}
+.text1{
+	width: 33vw;
+	position: absolute;
+    top: 14%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 1.7vw;
+	padding: 2vw;
+	}
+.text1 h2{
+	position: absolute;
+	top:0;
+	left: 7%;
+	display: block;
+	width: 25vw;
+	padding-top: 1px;
+	padding-bottom: 1px;
+	text-align: center;
+	background-color: #8BBCE3;
+	border-radius: 15px;
+	z-index: 10;
+}
+.text1 p{
+	position: absolute;
+	top: 45%;
+	display: block;
+	width: 100%;
+	margin-left: 3vw;
+	padding: 10% 7% 7% 7%;
+	border-radius: 25px;
+	background: rgba(255,255,255,0.3);
+	z-index: 1;
+}
+.btn1{
+	width: 10vw;
+	position: absolute;
+	top: 88%;
+	left: 88%;
+	transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 2.3vw;
+	cursor: pointer;
+	transition: all 0.4s ease;
+}
+.btn1 a{
+	margin-bottom: 1vh;
+	display: block;
+	text-decoration: none;
+	color: #FFFFFF;	
+}
+.btn1:hover{
+	transform: translate(-40%,-50%);
+}
+.tenji1{
+	width: 23vw;
+	position: absolute;
+	top: 65%;
+	left: 13%;
+}
+.tenji2{
+	width: 15vw;
+	position: absolute;
+	top: 7%;
+	left: 35%;
+}
+.tenji3{
+	width: 12vw;
+	position: absolute;
+	top: 58%;
+	left: 10%;
+}
+
+/*activityのやつ*/
+.box2{
+	width: 85%;
+	height: auto;
+	position: relative;
+	display: flex;
+	flex-direction: row-reverse;
+	top: 300px;
+	left: 12vw;
+	/* background-color: aqua; */
+}
+.box2 svg{
+	width: 48%;
+	height: auto;
+	margin-left: 16vw;
+}
+.text2{
+	width: 33vw;
+	position: absolute;
+    top: 20%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 1.7vw;
+	padding: 2vw;
+}
+.text2 h2{
+	position: absolute;
+	top:0;
+	left: 7%;
+	display: block;
+	width: 25vw;
+	padding-top: 1px;
+	padding-bottom: 1px;
+	text-align: center;
+	background-color: #8BBCE3;
+	border-radius: 15px;
+	z-index: 10;
+}
+.text2 p{
+	position: absolute;
+	top: 45%;
+	display: block;
+	width: 100%;
+	margin-left: 3vw;
+	padding: 10% 7% 7% 7%;
+	border-radius: 25px;
+	background: rgba(255,255,255,0.3);
+	z-index: 1;
+}
+.btn2{
+	width: 10vw;
+	position: absolute;
+	top: 70%;
+	left: 39%;
+	transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 2.3vw;
+	cursor: pointer;
+	transition: all 0.4s ease;
+}
+.btn2 a{
+	margin-bottom: 1vh;
+	display: block;
+	text-decoration: none;
+	color: #FFFFFF;	
+}
+.btn2:hover{
+	transform: translate(-40%,-50%);
+}
+.kumo2{
+	position: absolute;
+	top: 53%;
+	left: 65%;
+	width: 22vw;
+}
+.kumo22{
+	position: absolute;
+	top: 44%;
+	left: 72%;
+	width: 22vw;
+	opacity: 60%;
+}
+/*othersのやつ*/
+.box3{
+	width: 85%;
+	height: auto;
+	position: relative;
+	display: flex;
+	top: 400px;
+	left: 1.5vw;
+	/* background-color: aqua; */
+}
+.box3 svg{
+	width: 48%;
+	height: auto;
+	margin-left: 16vw;
+}
+.text3{
+	width: 33vw;
+	position: absolute;
+    top: 20%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 1.7vw;
+	padding: 2vw;
+	
+}
+.text3 h2{
+	position: absolute;
+	top:0;
+	left: 7%;
+	display: block;
+	width: 25vw;
+	padding-top: 1px;
+	padding-bottom: 1px;
+	text-align: center;
+	background-color: #8BBCE3;
+	border-radius: 15px;
+	z-index: 10;
+}
+.text3 p{
+	position: absolute;
+	top: 45%;
+	display: block;
+	width: 100%;
+	margin-left: 3vw;
+	padding: 10% 7% 7% 7%;
+	border-radius: 25px;
+	background: rgba(255,255,255,0.3);
+	z-index: 1;
+}
+.btn3{
+	width: 10vw;
+	position: absolute;
+	top: 70%;
+	left: 88%;
+	transform: translate(-50%, -50%);
+	color: #ffffff;
+	font-size: 2.3vw;
+	cursor: pointer;
+	transition: all 0.4s ease;
+}
+.btn3 a{
+	margin-bottom: 1vh;
+	display: block;
+	text-decoration: none;
+	color: #FFFFFF;	
+}
+.btn3:hover{
+	transform: translate(-40%,-50%);
+}
